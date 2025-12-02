@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tugas Mata Kuliah Deep Learning</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Layout utama */
+    .layout-container {
+      display: flex;
+      width: 100%;
+      min-height: 83vh;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Tugas Mata Kuliah Deep Learning</h1>
+    <div class="meta">
+      Nama: Nurma Febryan Cahyani &nbsp;
+      NPM: 51422267 &nbsp;
+      Kelas: 4IA03
+    </div>
+  </header>
+
+  <div class="layout-container">
+
+    <!-- SIDEBAR KIRI -->
+    <aside class="sidebar">
+      <h2>Daftar Tugas:</h2>
+      <ol>
+        <li><a href="#" data-page="calculator" class="active-link">Calculator Operator Logika</a></li>
+        <li><a href="#" data-page="wordpred">Prediksi Kata (Bidirectional)</a></li>
+        <li><a href="#" data-page="stockpred">Prediksi Harga Saham</a></li>
+      </ol>
+    </aside>
+
+    <!-- AREA UTAMA -->
+    <main id="main-area" class="main-area">
+
+      <div id="welcome" class="panel">
+        <h2>Selamat Datang 👋</h2>
+        <p>Pilih salah satu tugas di panel kiri.</p>
+      </div>
+
+      <!-- TUGAS 1 -->
+      <div id="calculator" class="panel hidden">
+        <h3>Calculator Operator Logika</h3>
+
+        <label>A:
+          <input id="calc-a" type="number" value="1" min="0" max="1">
+        </label>
+
+        <label>B:
+          <input id="calc-b" type="number" value="0" min="0" max="1">
+        </label>
+
+        <label>Operator:
+          <select id="calc-op">
+            <option value="and">AND</option>
+            <option value="or">OR</option>
+            <option value="xor">XOR</option>
+            <option value="nand">NAND</option>
+            <option value="nor">NOR</option>
+            <option value="xnor">XNOR</option>
+          </select>
+        </label>
+
+        <button id="calc-run" class="btn btn-primary mt-2">Hitung</button>
+        <div id="calc-result" class="result"></div>
+        <div id="truth-table"></div>
+      </div>
+
+      <!-- TUGAS 2 -->
+      <div id="wordpred" class="panel hidden">
+        <h3>Prediksi Kata (Bidirectional)</h3>
+        <textarea id="word-text" rows="3" class="form-control">contoh teks</textarea>
+        <button id="word-run" class="btn btn-primary mt-2">Prediksi Kalimat Selanjutnya</button>
+        <div id="word-result" class="result"></div>
+      </div>
+
+      <!-- TUGAS 3 -->
+      <div id="stockpred" class="panel hidden">
+        <div class="container-card">
+          <h2>📊 Prediksi & Analisis Harga Saham</h2>
+
+          <form id="stockForm">
+            <div class="mb-3">
+              <label for="symbol">Simbol Saham:</label>
+              <input type="text" id="symbol" class="form-control" placeholder="CUAN" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="model">Pilih Varian Model:</label>
+              <select id="model" class="form-select">
+                <option value="LSTM">LSTM</option>
+                <option value="GRU">GRU</option>
+                <option value="Bidirectional LSTM">Bidirectional LSTM</option>
+                <option value="Vanilla RNN">Vanilla RNN</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="days">Jumlah Hari Prediksi:</label>
+              <input type="number" id="days" class="form-control" value="7" min="1" max="30">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">🚀 Jalankan Prediksi</button>
+          </form>
+
+          <div id="result-box" class="mt-4" style="display:none">
+            <h5>💡 Hasil Prediksi</h5>
+            <p><strong>Model:</strong> <span id="modelUsed"></span></p>
+            <p><strong>Simbol:</strong> <span id="symbolUsed"></span></p>
+            <p><strong>Periode:</strong> <span id="daysUsed"></span> hari</p>
+            <p class="fs-5 text-success" id="prediction"></p>
+
+            <h6>📈 Grafik Prediksi vs Aktual</h6>
+            <canvas id="comparisonChart" height="130"></canvas>
+
+            <h6 class="mt-4">📊 Grafik Prediksi Saja</h6>
+            <canvas id="stockChart" height="130"></canvas>
+          </div>
+        </div>
+
+        <a href="#" class="btn btn-link mt-3" id="back-home">← Kembali</a>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediksi Kata Bidirectional</title>
+</head>
+<body>
+
+<h1>Prediksi Kata (Bidirectional)</h1>
+
+<label>Masukkan Kalimat:</label><br>
+<textarea id="teks" rows="5" cols="40">contoh teks</textarea><br><br>
+
+<button onclick="prediksi()">Prediksi</button>
+
+<h3>Hasil Prediksi:</h3>
+<div id="hasil"></div>
+
+<script>
+function prediksi() {
+    fetch("/api/predict_word", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            text: document.getElementById("teks").value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.ok) document.getElementById("hasil").innerText = data.prediction;
+        else document.getElementById("hasil").innerText = data.error || JSON.stringify(data);
+    })
+    .catch(e => document.getElementById("hasil").innerText = "Error: " + e);
+}
+</script>
+
+</body>
+</html>

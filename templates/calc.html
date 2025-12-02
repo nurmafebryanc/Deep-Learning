@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kalkulator Operator Logika</title>
+</head>
+<body>
+  <h1>Kalkulator Operator Logika</h1>
+
+  <label>Angka A:</label>
+  <input id="a" type="number" value="1"><br>
+
+  <label>Angka B:</label>
+  <input id="b" type="number" value="0"><br>
+
+  <label>Operator:</label>
+  <select id="op">
+    <option value="and">AND</option>
+    <option value="or">OR</option>
+    <option value="xor">XOR</option>
+    <option value="nand">NAND</option>
+    <option value="nor">NOR</option>
+    <option value="xnor">XNOR</option>
+  </select><br><br>
+
+  <button onclick="hitung()">Hitung</button>
+
+  <h3>Hasil:</h3>
+  <div id="hasil"></div>
+
+<script>
+function hitung() {
+    fetch("/api/calc", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            a: document.getElementById("a").value,
+            b: document.getElementById("b").value,
+            op: document.getElementById("op").value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.ok) document.getElementById("hasil").innerText = data.result;
+        else document.getElementById("hasil").innerText = data.error || JSON.stringify(data);
+    })
+    .catch(e => document.getElementById("hasil").innerText = "Error: " + e);
+}
+</script>
+</body>
+</html>
